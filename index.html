@@ -1,0 +1,2023 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoDigial | Web Design • CV Design • Office Services</title>
+  <meta name="description" content="MoDigial offers professional website design, CV design, and office services for students, businesses, and companies.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#050816;
+      --bg-soft:#0b1022;
+      --card:rgba(255,255,255,0.06);
+      --card-2:rgba(255,255,255,0.09);
+      --text:#f8fafc;
+      --muted:#b6c2d9;
+      --line:rgba(255,255,255,0.12);
+      --primary:#00e5a8;
+      --primary-2:#38bdf8;
+      --primary-3:#8b5cf6;
+      --shadow:0 20px 60px rgba(0,0,0,0.35);
+      --radius:24px;
+      --container:1200px;
+    }
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins','Cairo',sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(56,189,248,0.15), transparent 28%),
+        radial-gradient(circle at top right, rgba(139,92,246,0.14), transparent 24%),
+        radial-gradient(circle at bottom center, rgba(0,229,168,0.12), transparent 25%),
+        linear-gradient(180deg, #030712 0%, #070d1d 45%, #050816 100%);
+      color:var(--text);
+      overflow-x:hidden;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events:none;
+      z-index:-1;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,0.55), rgba(0,0,0,0.08));
+    }
+
+    a{
+      text-decoration:none;
+      color:inherit;
+    }
+
+    .container{
+      width:min(var(--container), calc(100% - 32px));
+      margin:auto;
+    }
+
+    .section{
+      padding:100px 0;
+      position:relative;
+    }
+
+    .section-title{
+      text-align:center;
+      max-width:800px;
+      margin:0 auto 56px;
+    }
+
+    .section-title .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      font-size:14px;
+      font-weight:700;
+      letter-spacing:0.12em;
+      text-transform:uppercase;
+      padding:10px 16px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      background:rgba(255,255,255,0.04);
+      color:#d6e2ff;
+      margin-bottom:20px;
+    }
+
+    .section-title h2{
+      font-size:clamp(30px, 5vw, 52px);
+      line-height:1.1;
+      margin-bottom:16px;
+    }
+
+    .section-title p{
+      color:var(--muted);
+      font-size:16px;
+      line-height:1.9;
+    }
+
+    .gradient-text{
+      background:linear-gradient(90deg, var(--primary), var(--primary-2), var(--primary-3));
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+
+    .header{
+      position:fixed;
+      top:0;
+      left:0;
+      width:100%;
+      z-index:1000;
+      transition:0.35s ease;
+      border-bottom:1px solid transparent;
+    }
+
+    .header.scrolled{
+      background:rgba(5,8,22,0.72);
+      backdrop-filter:blur(18px);
+      border-bottom-color:rgba(255,255,255,0.08);
+      box-shadow:0 10px 30px rgba(0,0,0,0.18);
+    }
+
+    .nav{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:20px;
+      min-height:78px;
+      position:relative;
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      font-weight:800;
+      font-size:22px;
+      letter-spacing:0.02em;
+    }
+
+    .brand-badge{
+      width:42px;
+      height:42px;
+      border-radius:14px;
+      display:grid;
+      place-items:center;
+      background:linear-gradient(135deg, rgba(0,229,168,0.25), rgba(56,189,248,0.25));
+      border:1px solid rgba(255,255,255,0.12);
+      box-shadow:0 10px 30px rgba(0,229,168,0.15);
+      position:relative;
+      overflow:hidden;
+    }
+
+    .brand-badge::before{
+      content:"";
+      position:absolute;
+      inset:-30%;
+      background:conic-gradient(from 0deg, transparent, rgba(255,255,255,0.4), transparent 35%);
+      animation:spin 6s linear infinite;
+    }
+
+    .brand-badge span{
+      position:relative;
+      z-index:1;
+      font-size:18px;
+      font-weight:800;
+    }
+
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .nav-links a{
+      padding:12px 16px;
+      color:#dce7ff;
+      border-radius:12px;
+      font-weight:500;
+      font-size:15px;
+      transition:0.25s ease;
+    }
+
+    .nav-links a:hover{
+      background:rgba(255,255,255,0.06);
+      color:#fff;
+    }
+
+    .nav-actions{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:10px;
+      border:none;
+      outline:none;
+      cursor:pointer;
+      border-radius:16px;
+      font-weight:700;
+      transition:0.28s ease;
+      white-space:nowrap;
+    }
+
+    .btn-primary{
+      padding:14px 22px;
+      background:linear-gradient(135deg, var(--primary), var(--primary-2));
+      color:#03101b;
+      box-shadow:0 15px 35px rgba(0,229,168,0.18);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-3px);
+      box-shadow:0 24px 50px rgba(0,229,168,0.24);
+    }
+
+    .btn-outline{
+      padding:13px 22px;
+      color:#fff;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,0.04);
+    }
+
+    .btn-outline:hover{
+      background:rgba(255,255,255,0.08);
+      transform:translateY(-3px);
+    }
+
+    .lang-btn{
+      padding:13px 18px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background:linear-gradient(135deg, rgba(0,229,168,0.18), rgba(56,189,248,0.18));
+      color:#fff;
+      font-weight:700;
+      cursor:pointer;
+      transition:0.3s;
+      font-family:inherit;
+    }
+
+    .lang-btn:hover{
+      transform:translateY(-3px);
+      background:linear-gradient(135deg, rgba(0,229,168,0.28), rgba(56,189,248,0.28));
+    }
+
+    .menu-btn{
+      display:none;
+      width:50px;
+      height:50px;
+      border-radius:16px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,0.05);
+      color:#fff;
+      cursor:pointer;
+      font-size:24px;
+    }
+
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      padding:140px 0 70px;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap:38px;
+      align-items:center;
+    }
+
+    .hero-copy .hero-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:10px 16px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.1);
+      color:#d8e3fb;
+      font-size:14px;
+      font-weight:600;
+      margin-bottom:22px;
+    }
+
+    .hero-copy h1{
+      font-size:clamp(40px, 7vw, 82px);
+      line-height:0.96;
+      letter-spacing:-0.03em;
+      margin-bottom:22px;
+    }
+
+    .hero-copy p{
+      color:var(--muted);
+      font-size:18px;
+      line-height:1.9;
+      max-width:720px;
+      margin-bottom:28px;
+    }
+
+    .hero-cta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:14px;
+      margin-bottom:34px;
+    }
+
+    .hero-stats{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:16px;
+      margin-top:12px;
+    }
+
+    .stat{
+      background:rgba(255,255,255,0.04);
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:20px 18px;
+      box-shadow:var(--shadow);
+    }
+
+    .stat h3{
+      font-size:28px;
+      margin-bottom:6px;
+      color:#fff;
+    }
+
+    .stat p{
+      margin:0;
+      font-size:14px;
+      line-height:1.6;
+      color:var(--muted);
+    }
+
+    .hero-visual{
+      position:relative;
+    }
+
+    .orb{
+      position:absolute;
+      border-radius:50%;
+      filter:blur(12px);
+      opacity:0.55;
+      animation:float 8s ease-in-out infinite;
+      pointer-events:none;
+    }
+
+    .orb-1{
+      width:160px;height:160px;
+      background:rgba(0,229,168,0.18);
+      top:-20px;left:-30px;
+    }
+
+    .orb-2{
+      width:190px;height:190px;
+      background:rgba(56,189,248,0.18);
+      bottom:-10px;right:-20px;
+      animation-delay:1.8s;
+    }
+
+    .orb-3{
+      width:120px;height:120px;
+      background:rgba(139,92,246,0.16);
+      top:45%;right:10%;
+      animation-delay:3s;
+    }
+
+    .mockup{
+      position:relative;
+      background:linear-gradient(180deg, rgba(255,255,255,0.1), rgba(255,255,255,0.04));
+      border:1px solid rgba(255,255,255,0.12);
+      border-radius:30px;
+      padding:22px;
+      box-shadow:0 24px 70px rgba(0,0,0,0.4);
+      backdrop-filter:blur(18px);
+      overflow:hidden;
+    }
+
+    .mockup::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(120deg, transparent 10%, rgba(255,255,255,0.08) 35%, transparent 60%);
+      transform:translateX(-120%);
+      animation:shine 5s linear infinite;
+    }
+
+    .mockup-top{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      padding-bottom:18px;
+      border-bottom:1px solid rgba(255,255,255,0.08);
+      margin-bottom:18px;
+    }
+
+    .dots{
+      display:flex;
+      gap:8px;
+    }
+
+    .dots span{
+      width:11px;height:11px;border-radius:50%;
+      background:#ffffff55;
+    }
+
+    .window-title{
+      color:#e5eefc;
+      font-size:14px;
+      font-weight:600;
+    }
+
+    .screen{
+      display:grid;
+      gap:18px;
+    }
+
+    .screen-hero{
+      background:linear-gradient(135deg, rgba(0,229,168,0.18), rgba(56,189,248,0.15), rgba(139,92,246,0.12));
+      border:1px solid rgba(255,255,255,0.09);
+      border-radius:22px;
+      padding:22px;
+    }
+
+    .screen-hero h4{
+      font-size:24px;
+      line-height:1.2;
+      margin-bottom:10px;
+    }
+
+    .screen-hero p{
+      color:#d8e4f8;
+      line-height:1.8;
+      font-size:14px;
+    }
+
+    .mini-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:14px;
+    }
+
+    .mini-card{
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.08);
+      border-radius:18px;
+      padding:18px;
+    }
+
+    .mini-card h5{
+      font-size:16px;
+      margin-bottom:8px;
+    }
+
+    .mini-card p{
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.7;
+    }
+
+    .trust-row{
+      display:grid;
+      grid-template-columns: repeat(4,1fr);
+      gap:14px;
+      margin-top:20px;
+    }
+
+    .trust-chip{
+      padding:14px 12px;
+      border-radius:16px;
+      text-align:center;
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.08);
+      color:#dbe7ff;
+      font-size:13px;
+      font-weight:600;
+    }
+
+    .services-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:22px;
+    }
+
+    .service-card{
+      position:relative;
+      padding:28px;
+      background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:26px;
+      box-shadow:var(--shadow);
+      overflow:hidden;
+      transition:0.35s ease;
+    }
+
+    .service-card::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(135deg, rgba(0,229,168,0.12), transparent 35%, rgba(139,92,246,0.08));
+      opacity:0;
+      transition:0.35s ease;
+    }
+
+    .service-card:hover{
+      transform:translateY(-12px);
+      border-color:rgba(255,255,255,0.18);
+    }
+
+    .service-card:hover::before{
+      opacity:1;
+    }
+
+    .service-card > *{
+      position:relative;
+      z-index:1;
+    }
+
+    .service-icon{
+      width:62px;height:62px;
+      border-radius:20px;
+      display:grid;
+      place-items:center;
+      font-size:26px;
+      margin-bottom:18px;
+      background:linear-gradient(135deg, rgba(0,229,168,0.18), rgba(56,189,248,0.18));
+      border:1px solid rgba(255,255,255,0.12);
+    }
+
+    .service-badge{
+      display:inline-block;
+      margin-bottom:14px;
+      padding:8px 12px;
+      border-radius:999px;
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:0.08em;
+      text-transform:uppercase;
+      color:#ecf7ff;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.08);
+    }
+
+    .service-card h3{
+      font-size:24px;
+      margin-bottom:12px;
+    }
+
+    .service-card p{
+      color:var(--muted);
+      line-height:1.9;
+      font-size:15px;
+      margin-bottom:18px;
+    }
+
+    .service-list{
+      list-style:none;
+      display:grid;
+      gap:10px;
+    }
+
+    .service-list li{
+      display:flex;
+      align-items:flex-start;
+      gap:10px;
+      color:#dbe6fb;
+      line-height:1.7;
+      font-size:14px;
+    }
+
+    .service-list li span{
+      color:var(--primary);
+      font-weight:800;
+    }
+
+    .why-grid{
+      display:grid;
+      grid-template-columns:0.95fr 1.05fr;
+      gap:26px;
+      align-items:stretch;
+    }
+
+    .why-panel,
+    .why-cards{
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.1);
+      border-radius:28px;
+      padding:28px;
+      box-shadow:var(--shadow);
+    }
+
+    .why-panel h3{
+      font-size:34px;
+      line-height:1.15;
+      margin-bottom:16px;
+    }
+
+    .why-panel p{
+      color:var(--muted);
+      line-height:1.95;
+      margin-bottom:24px;
+    }
+
+    .why-points{
+      display:grid;
+      gap:14px;
+    }
+
+    .why-point{
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+      padding:16px;
+      border-radius:18px;
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.07);
+    }
+
+    .why-point strong{
+      display:block;
+      margin-bottom:4px;
+      font-size:15px;
+    }
+
+    .why-point p{
+      margin:0;
+      font-size:14px;
+      line-height:1.7;
+    }
+
+    .why-card-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:16px;
+    }
+
+    .why-card{
+      padding:22px;
+      border-radius:20px;
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.08);
+      min-height:170px;
+    }
+
+    .why-card h4{
+      font-size:18px;
+      margin:14px 0 10px;
+    }
+
+    .why-card p{
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.8;
+    }
+
+    .why-number{
+      width:44px;height:44px;
+      display:grid;
+      place-items:center;
+      border-radius:14px;
+      background:linear-gradient(135deg, rgba(0,229,168,0.18), rgba(56,189,248,0.18));
+      font-weight:800;
+    }
+
+    .portfolio-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:22px;
+    }
+
+    .portfolio-card{
+      position:relative;
+      min-height:360px;
+      padding:24px;
+      border-radius:28px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.1);
+      box-shadow:var(--shadow);
+      display:flex;
+      flex-direction:column;
+      justify-content:flex-end;
+      background:
+        linear-gradient(180deg, rgba(5,8,22,0.08), rgba(5,8,22,0.9)),
+        linear-gradient(135deg, rgba(0,229,168,0.18), rgba(56,189,248,0.1), rgba(139,92,246,0.12));
+    }
+
+    .portfolio-card::before{
+      content:"";
+      position:absolute;
+      inset:-20%;
+      background:radial-gradient(circle, rgba(255,255,255,0.12), transparent 35%);
+      animation:float 8s ease-in-out infinite;
+    }
+
+    .portfolio-card > *{
+      position:relative;
+      z-index:1;
+    }
+
+    .portfolio-tag{
+      display:inline-flex;
+      align-self:flex-start;
+      padding:9px 12px;
+      margin-bottom:14px;
+      border-radius:999px;
+      background:rgba(255,255,255,0.08);
+      border:1px solid rgba(255,255,255,0.12);
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:0.08em;
+      text-transform:uppercase;
+    }
+
+    .portfolio-card h3{
+      font-size:28px;
+      margin-bottom:10px;
+    }
+
+    .portfolio-card p{
+      color:#dde7fb;
+      line-height:1.85;
+      font-size:15px;
+      margin-bottom:18px;
+      max-width:90%;
+    }
+
+    .portfolio-meta{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .portfolio-meta span{
+      padding:10px 12px;
+      border-radius:14px;
+      background:rgba(255,255,255,0.07);
+      font-size:13px;
+      color:#eef6ff;
+      border:1px solid rgba(255,255,255,0.09);
+    }
+
+    .testimonials-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:22px;
+    }
+
+    .testimonial{
+      padding:28px;
+      border-radius:26px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.1);
+      box-shadow:var(--shadow);
+    }
+
+    .stars{
+      color:#ffd166;
+      letter-spacing:2px;
+      margin-bottom:16px;
+      font-size:18px;
+    }
+
+    .testimonial p{
+      color:#dce7fb;
+      line-height:1.95;
+      font-size:15px;
+      margin-bottom:18px;
+    }
+
+    .client{
+      display:flex;
+      align-items:center;
+      gap:14px;
+    }
+
+    .avatar{
+      width:52px;height:52px;border-radius:16px;
+      display:grid;place-items:center;
+      background:linear-gradient(135deg, rgba(0,229,168,0.18), rgba(56,189,248,0.18));
+      border:1px solid rgba(255,255,255,0.08);
+      font-weight:800;
+    }
+
+    .client small{
+      color:var(--muted);
+      display:block;
+      margin-top:4px;
+    }
+
+    .contact-wrap{
+      display:grid;
+      grid-template-columns:0.9fr 1.1fr;
+      gap:24px;
+      align-items:stretch;
+    }
+
+    .contact-info,
+    .contact-form-box{
+      padding:30px;
+      border-radius:28px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.1);
+      box-shadow:var(--shadow);
+    }
+
+    .contact-info h3,
+    .contact-form-box h3{
+      font-size:30px;
+      margin-bottom:14px;
+    }
+
+    .contact-info p{
+      color:var(--muted);
+      line-height:1.95;
+      margin-bottom:22px;
+    }
+
+    .contact-list{
+      display:grid;
+      gap:14px;
+      margin-bottom:24px;
+    }
+
+    .contact-item{
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+      padding:16px;
+      border-radius:18px;
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.07);
+    }
+
+    .contact-item strong{
+      display:block;
+      margin-bottom:4px;
+      font-size:15px;
+    }
+
+    .contact-item p{
+      margin:0;
+      font-size:14px;
+      line-height:1.7;
+    }
+
+    .contact-note{
+      padding:18px;
+      border-radius:18px;
+      background:linear-gradient(135deg, rgba(0,229,168,0.12), rgba(56,189,248,0.1));
+      border:1px solid rgba(255,255,255,0.09);
+      color:#e9f7ff;
+      line-height:1.8;
+      font-size:14px;
+    }
+
+    .form-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:16px;
+      margin-top:18px;
+    }
+
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .field.full{
+      grid-column:1 / -1;
+    }
+
+    .field label{
+      font-size:14px;
+      font-weight:600;
+      color:#e8f2ff;
+    }
+
+    .field input,
+    .field select,
+    .field textarea{
+      width:100%;
+      border:none;
+      outline:none;
+      padding:16px 18px;
+      border-radius:18px;
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.1);
+      color:#fff;
+      font-family:inherit;
+      font-size:15px;
+      transition:0.25s ease;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder{
+      color:#9cb0d3;
+    }
+
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus{
+      border-color:rgba(0,229,168,0.5);
+      box-shadow:0 0 0 4px rgba(0,229,168,0.08);
+      background:rgba(255,255,255,0.07);
+    }
+
+    .field textarea{
+      min-height:150px;
+      resize:vertical;
+    }
+
+    .form-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:20px;
+    }
+
+    .mini-note{
+      margin-top:16px;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.8;
+    }
+
+    .footer{
+      padding:34px 0 50px;
+      border-top:1px solid rgba(255,255,255,0.08);
+      background:rgba(0,0,0,0.12);
+    }
+
+    .footer-wrap{
+      display:flex;
+      justify-content:space-between;
+      gap:20px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+
+    .footer p{
+      color:var(--muted);
+      font-size:14px;
+    }
+
+    .footer-links{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .footer-links a{
+      padding:10px 14px;
+      border-radius:12px;
+      background:rgba(255,255,255,0.04);
+      border:1px solid rgba(255,255,255,0.08);
+      font-size:14px;
+      color:#e6f0ff;
+    }
+
+    .floating-whatsapp,
+    .floating-top{
+      position:fixed;
+      right:22px;
+      z-index:999;
+      width:58px;
+      height:58px;
+      border-radius:20px;
+      display:grid;
+      place-items:center;
+      color:#fff;
+      font-size:24px;
+      box-shadow:0 18px 40px rgba(0,0,0,0.32);
+      transition:0.28s ease;
+    }
+
+    .floating-whatsapp{
+      bottom:22px;
+      background:linear-gradient(135deg, #25D366, #1fa855);
+    }
+
+    .floating-top{
+      bottom:92px;
+      background:rgba(255,255,255,0.1);
+      border:1px solid rgba(255,255,255,0.15);
+      opacity:0;
+      pointer-events:none;
+      transform:translateY(15px);
+    }
+
+    .floating-top.show{
+      opacity:1;
+      pointer-events:auto;
+      transform:translateY(0);
+    }
+
+    .floating-whatsapp:hover,
+    .floating-top:hover{
+      transform:translateY(-5px) scale(1.04);
+    }
+
+    .reveal{
+      opacity:0;
+      transform:translateY(34px);
+      transition:0.9s ease;
+    }
+
+    .reveal.active{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    @media (max-width:1100px){
+      .hero-grid,
+      .why-grid,
+      .contact-wrap{
+        grid-template-columns:1fr;
+      }
+
+      .services-grid,
+      .portfolio-grid,
+      .testimonials-grid{
+        grid-template-columns:repeat(2,1fr);
+      }
+
+      .hero{
+        padding-top:130px;
+      }
+    }
+
+    @media (max-width:860px){
+      .nav-links,
+      .nav-actions .btn-outline{
+        display:none;
+      }
+
+      .menu-btn{
+        display:grid;
+        place-items:center;
+      }
+
+      .nav-links.mobile-open{
+        display:flex;
+        position:absolute;
+        top:84px;
+        left:16px;
+        right:16px;
+        flex-direction:column;
+        align-items:stretch;
+        background:rgba(5,8,22,0.96);
+        backdrop-filter:blur(18px);
+        border:1px solid rgba(255,255,255,0.08);
+        border-radius:22px;
+        padding:14px;
+        box-shadow:0 20px 50px rgba(0,0,0,0.35);
+      }
+
+      .nav-links.mobile-open a{
+        padding:14px 16px;
+      }
+
+      .hero-stats,
+      .trust-row,
+      .why-card-grid,
+      .form-grid{
+        grid-template-columns:1fr;
+      }
+
+      .services-grid,
+      .portfolio-grid,
+      .testimonials-grid{
+        grid-template-columns:1fr;
+      }
+
+      .section{
+        padding:84px 0;
+      }
+
+      .hero-copy p,
+      .section-title p{
+        font-size:15px;
+      }
+    }
+
+    @media (max-width:560px){
+      .container{
+        width:min(100% - 20px, var(--container));
+      }
+
+      .nav{
+        min-height:72px;
+      }
+
+      .hero{
+        padding-top:115px;
+      }
+
+      .hero-copy h1{
+        font-size:42px;
+      }
+
+      .btn-primary,
+      .btn-outline,
+      .lang-btn{
+        width:100%;
+      }
+
+      .hero-cta{
+        flex-direction:column;
+      }
+
+      .contact-info,
+      .contact-form-box,
+      .why-panel,
+      .why-cards,
+      .mockup,
+      .service-card,
+      .portfolio-card,
+      .testimonial{
+        padding:22px;
+      }
+
+      .floating-whatsapp,
+      .floating-top{
+        width:54px;
+        height:54px;
+        border-radius:18px;
+      }
+    }
+
+    @keyframes float{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-16px)}
+    }
+
+    @keyframes shine{
+      100%{transform:translateX(120%)}
+    }
+
+    @keyframes spin{
+      to{transform:rotate(360deg)}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header" id="header">
+    <div class="container nav">
+      <a href="#home" class="brand">
+        <div class="brand-badge"><span>M</span></div>
+        <div>
+          <span class="gradient-text">MoDigial</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" data-key="navHome">Home</a>
+        <a href="#services" data-key="navServices">Services</a>
+        <a href="#why" data-key="navWhy">Why Us</a>
+        <a href="#portfolio" data-key="navPortfolio">Portfolio</a>
+        <a href="#reviews" data-key="navReviews">Reviews</a>
+        <a href="#contact" data-key="navContact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="lang-btn" id="langToggle">🌐 العربية</button>
+        <a class="btn btn-outline" href="https://wa.me/27720760209" target="_blank" data-key="navWhatsapp">WhatsApp</a>
+        <a class="btn btn-primary" href="#contact" data-key="navStart">Start Project</a>
+        <button class="menu-btn" id="menuBtn">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal active">
+          <div class="hero-badge">
+            <span>⚡</span>
+            <span data-key="heroBadge">Professional Digital Services for Students, Companies & Businesses</span>
+          </div>
+
+          <h1 data-key="heroTitle">
+            Build a powerful presence for your study, career, and business
+          </h1>
+
+          <p data-key="heroDesc">
+            MoDigial offers professional company website design, strong CV design, and complete Office services like Word, Excel, PowerPoint, and assignments — all in a polished and premium style.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="https://wa.me/27720760209" target="_blank" data-key="heroBtn1">Chat on WhatsApp</a>
+            <a class="btn btn-outline" href="#services" data-key="heroBtn2">Explore Services</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat">
+              <h3>01</h3>
+              <p data-key="stat1">Top Priority: Company Website Design first, because it shows your business strongly.</p>
+            </div>
+            <div class="stat">
+              <h3>24/7</h3>
+              <p data-key="stat2">Fast communication through WhatsApp for quick client responses.</p>
+            </div>
+            <div class="stat">
+              <h3>Pro</h3>
+              <p data-key="stat3">Modern design style with clean visuals, trust, motion, and strong branding.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal active">
+          <div class="orb orb-1"></div>
+          <div class="orb orb-2"></div>
+          <div class="orb orb-3"></div>
+
+          <div class="mockup">
+            <div class="mockup-top">
+              <div class="dots">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="window-title">MoDigial Pro Interface</div>
+              <div class="window-title">Live</div>
+            </div>
+
+            <div class="screen">
+              <div class="screen-hero">
+                <h4 data-key="screenTitle">AI-Level Design Experience</h4>
+                <p data-key="screenDesc">
+                  Modern websites, strong company image, academic support, CV branding, and premium digital presentation in one place.
+                </p>
+              </div>
+
+              <div class="mini-grid">
+                <div class="mini-card">
+                  <h5 data-key="mini1Title">🌐 Websites</h5>
+                  <p data-key="mini1Desc">Corporate websites, landing pages, business identity, responsive layouts.</p>
+                </div>
+                <div class="mini-card">
+                  <h5 data-key="mini2Title">📄 CV Design</h5>
+                  <p data-key="mini2Desc">Professional CV design that looks polished, smart, and ready to impress.</p>
+                </div>
+                <div class="mini-card">
+                  <h5 data-key="mini3Title">📊 Office Work</h5>
+                  <p data-key="mini3Desc">Assignments, presentations, reports, formatting, sheets, and documents.</p>
+                </div>
+                <div class="mini-card">
+                  <h5 data-key="mini4Title">💬 Client Flow</h5>
+                  <p data-key="mini4Desc">Instant WhatsApp contact so customers reach you directly with their request.</p>
+                </div>
+              </div>
+
+              <div class="trust-row">
+                <div class="trust-chip" data-key="chip1">Responsive</div>
+                <div class="trust-chip" data-key="chip2">Modern UI</div>
+                <div class="trust-chip" data-key="chip3">Bilingual</div>
+                <div class="trust-chip" data-key="chip4">Fast Contact</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-title reveal">
+          <div class="eyebrow" data-key="servicesEyebrow">Our Services</div>
+          <h2 data-key="servicesTitle">Premium services that make your work look professional</h2>
+          <p data-key="servicesDesc">
+            We arranged your services in a strong order, with company website design first because it is the most important for showing a business professionally.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-icon">🌐</div>
+            <div class="service-badge" data-key="serviceBadge1">Main Service</div>
+            <h3 data-key="service1Title">Company Website Design</h3>
+            <p data-key="service1Desc">
+              Professional websites for companies, businesses, and brands with modern layouts, trust-building sections, and a strong digital look.
+            </p>
+            <ul class="service-list">
+              <li><span>✓</span><span data-key="service1List1">Corporate websites and business landing pages</span></li>
+              <li><span>✓</span><span data-key="service1List2">Strong layout, premium colors, and modern sections</span></li>
+              <li><span>✓</span><span data-key="service1List3">Mobile-friendly and clean client experience</span></li>
+              <li><span>✓</span><span data-key="service1List4">WhatsApp integration for fast leads</span></li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon">📄</div>
+            <div class="service-badge" data-key="serviceBadge2">Career</div>
+            <h3 data-key="service2Title">CV Design</h3>
+            <p data-key="service2Desc">
+              Professional CV design with a clean and elegant structure that makes your experience and skills look stronger.
+            </p>
+            <ul class="service-list">
+              <li><span>✓</span><span data-key="service2List1">Professional clean CV layout</span></li>
+              <li><span>✓</span><span data-key="service2List2">Attractive structure for employers</span></li>
+              <li><span>✓</span><span data-key="service2List3">Arabic and English support</span></li>
+              <li><span>✓</span><span data-key="service2List4">Modern professional formatting</span></li>
+            </ul>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-icon">📊</div>
+            <div class="service-badge" data-key="serviceBadge3">Academic & Office</div>
+            <h3 data-key="service3Title">Office Services</h3>
+            <p data-key="service3Desc">
+              Everything for academic and office work: assignments, Word, Excel, PowerPoint, reports, formatting, and structured documents.
+            </p>
+            <ul class="service-list">
+              <li><span>✓</span><span data-key="service3List1">Assignment formatting and academic presentation</span></li>
+              <li><span>✓</span><span data-key="service3List2">Word, Excel, and PowerPoint support</span></li>
+              <li><span>✓</span><span data-key="service3List3">Clean structured files for study or work</span></li>
+              <li><span>✓</span><span data-key="service3List4">Fast delivery-ready digital services</span></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="why">
+      <div class="container">
+        <div class="section-title reveal">
+          <div class="eyebrow" data-key="whyEyebrow">Why Choose MoDigial</div>
+          <h2 data-key="whyTitle">Not just a service — a professional image</h2>
+          <p data-key="whyDesc">
+            The idea is not only to design something. The idea is to make your work look impressive, organized, and professional.
+          </p>
+        </div>
+
+        <div class="why-grid">
+          <div class="why-panel reveal">
+            <h3 data-key="whyPanelTitle">We design with confidence, clarity, and business impact.</h3>
+            <p data-key="whyPanelDesc">
+              Whether you are a student, freelancer, project owner, or company, your presentation must be strong. That is why this website focuses on simplicity, luxury, trust, and easy communication.
+            </p>
+
+            <div class="why-points">
+              <div class="why-point">
+                <div class="why-number">01</div>
+                <div>
+                  <strong data-key="whyPoint1Title">Premium first impression</strong>
+                  <p data-key="whyPoint1Desc">A strong first look that gives a professional feeling from the first second.</p>
+                </div>
+              </div>
+
+              <div class="why-point">
+                <div class="why-number">02</div>
+                <div>
+                  <strong data-key="whyPoint2Title">Fast client connection</strong>
+                  <p data-key="whyPoint2Desc">Direct WhatsApp button and an easy form for instant requests.</p>
+                </div>
+              </div>
+
+              <div class="why-point">
+                <div class="why-number">03</div>
+                <div>
+                  <strong data-key="whyPoint3Title">Bilingual style</strong>
+                  <p data-key="whyPoint3Desc">The site works in Arabic and English for a wider audience.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="why-cards reveal">
+            <div class="why-card-grid">
+              <div class="why-card">
+                <div class="why-number">A</div>
+                <h4 data-key="whyCard1Title">Modern Brand Feel</h4>
+                <p data-key="whyCard1Desc">Colors, space, movement, and layout that make the website look powerful and not ordinary.</p>
+              </div>
+
+              <div class="why-card">
+                <div class="why-number">B</div>
+                <h4 data-key="whyCard2Title">Clear Services</h4>
+                <p data-key="whyCard2Desc">Services are shown clearly so the client understands your work quickly.</p>
+              </div>
+
+              <div class="why-card">
+                <div class="why-number">C</div>
+                <h4 data-key="whyCard3Title">Trust Sections</h4>
+                <p data-key="whyCard3Desc">Portfolio, reviews, and contact sections increase trust and professionalism.</p>
+              </div>
+
+              <div class="why-card">
+                <div class="why-number">D</div>
+                <h4 data-key="whyCard4Title">Ready to Grow</h4>
+                <p data-key="whyCard4Desc">You can add more pages, more services, and more business details later.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="portfolio">
+      <div class="container">
+        <div class="section-title reveal">
+          <div class="eyebrow" data-key="portfolioEyebrow">Portfolio Preview</div>
+          <h2 data-key="portfolioTitle">Show your work like a serious professional</h2>
+          <p data-key="portfolioDesc">
+            This section gives the feeling that you have real work and experience. Later, you can replace this text with your real projects.
+          </p>
+        </div>
+
+        <div class="portfolio-grid">
+          <article class="portfolio-card reveal">
+            <div class="portfolio-tag" data-key="portfolioTag1">Corporate Website</div>
+            <h3 data-key="portfolio1Title">Business Company Site</h3>
+            <p data-key="portfolio1Desc">
+              A modern company website with service sections, strong calls to action, and direct communication with clients.
+            </p>
+            <div class="portfolio-meta">
+              <span>Responsive</span>
+              <span>Modern UI</span>
+              <span>Lead Focused</span>
+            </div>
+          </article>
+
+          <article class="portfolio-card reveal">
+            <div class="portfolio-tag" data-key="portfolioTag2">CV Branding</div>
+            <h3 data-key="portfolio2Title">Executive CV Layout</h3>
+            <p data-key="portfolio2Desc">
+              A polished CV design that highlights skills and experience in a more elegant and professional way.
+            </p>
+            <div class="portfolio-meta">
+              <span>Clean Style</span>
+              <span>ATS Friendly Feel</span>
+              <span>Arabic / English</span>
+            </div>
+          </article>
+
+          <article class="portfolio-card reveal">
+            <div class="portfolio-tag" data-key="portfolioTag3">Office Services</div>
+            <h3 data-key="portfolio3Title">Academic Presentation Pack</h3>
+            <p data-key="portfolio3Desc">
+              Assignments, presentations, Word and Excel work, and neat file organization for study or office needs.
+            </p>
+            <div class="portfolio-meta">
+              <span>Organized</span>
+              <span>Presentation Ready</span>
+              <span>Fast Delivery</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-title reveal">
+          <div class="eyebrow" data-key="reviewsEyebrow">Client Reviews</div>
+          <h2 data-key="reviewsTitle">Trust-building reviews that make your brand feel real</h2>
+          <p data-key="reviewsDesc">
+            These reviews are temporary sample content to make the website feel stronger and more trusted. Later, you can replace them with real client reviews.
+          </p>
+        </div>
+
+        <div class="testimonials-grid">
+          <article class="testimonial reveal">
+            <div class="stars">★★★★★</div>
+            <p data-key="review1">
+              “Very clean work and fast response. The website looked professional and modern. Communication on WhatsApp was easy and smooth.”
+            </p>
+            <div class="client">
+              <div class="avatar">A</div>
+              <div>
+                <strong>Ahmed K.</strong>
+                <small data-key="reviewRole1">Business Client</small>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial reveal">
+            <div class="stars">★★★★★</div>
+            <p data-key="review2">
+              “My CV looked much better after redesign. The layout was elegant and clear, and it really felt more professional.”
+            </p>
+            <div class="client">
+              <div class="avatar">S</div>
+              <div>
+                <strong>Sara M.</strong>
+                <small data-key="reviewRole2">CV Design Client</small>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial reveal">
+            <div class="stars">★★★★★</div>
+            <p data-key="review3">
+              “PowerPoint and Word services were excellent. Everything was organized well, neat, and delivered in a polished way.”
+            </p>
+            <div class="client">
+              <div class="avatar">Y</div>
+              <div>
+                <strong>Yousef T.</strong>
+                <small data-key="reviewRole3">Academic Client</small>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-title reveal">
+          <div class="eyebrow" data-key="contactEyebrow">Contact Us</div>
+          <h2 data-key="contactTitle">Send your request and reach MoDigial directly</h2>
+
+        </div>
+
+        <div class="contact-wrap">
+          <div class="contact-info reveal">
+            <h3 data-key="contactInfoTitle">Let’s build something strong</h3>
+           
+
+            <div class="contact-list">
+              <div class="contact-item">
+                <div class="why-number">📱</div>
+                <div>
+                  <strong data-key="contactLabel1">WhatsApp</strong>
+                  <p>0720760209</p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="why-number">🌍</div>
+                <div>
+                  <strong data-key="contactLabel2">Brand</strong>
+                  <p>MoDigial — Web Design • CV Design • Office Services</p>
+                </div>
+              </div>
+
+              <div class="contact-item">
+                <div class="why-number">⚡</div>
+                <div>
+                  <strong data-key="contactLabel3">Fast Response</strong>
+                  <p data-key="contactFastDesc">Quick communication and easy project inquiry through one click.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-note" data-key="contactNote">
+              Tip: later, you can add a logo, real work images, email, Instagram, and even a real domain name for more trust.
+            </div>
+          </div>
+
+          <div class="contact-form-box reveal">
+            <h3 data-key="formTitle">Start your project</h3>
+
+            <form id="contactForm">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="name" data-key="formNameLabel">Your Name</label>
+                  <input type="text" id="name" placeholder="Enter your full name" required>
+                </div>
+
+                <div class="field">
+                  <label for="phone" data-key="formPhoneLabel">Your Phone</label>
+                  <input type="text" id="phone" placeholder="Enter your phone number" required>
+                </div>
+
+                <div class="field">
+                  <label for="service" data-key="formServiceLabel">Choose Service</label>
+                  <select id="service" required>
+                    <option value="" data-key="option0">Select a service</option>
+                    <option data-key="option1">Company Website Design</option>
+                    <option data-key="option2">CV Design</option>
+                    <option data-key="option3">Office Services</option>
+                    <option data-key="option4">Business Website + Branding</option>
+                    <option data-key="option5">Other Request</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="budget" data-key="formBudgetLabel">Project Type</label>
+                  <select id="budget">
+                    <option value="" data-key="type0">Select type</option>
+                    <option data-key="type1">Student Work</option>
+                    <option data-key="type2">Personal CV</option>
+                    <option data-key="type3">Business Website</option>
+                    <option data-key="type4">Custom Request</option>
+                  </select>
+                </div>
+
+                <div class="field full">
+                  <label for="message" data-key="formMessageLabel">Project Details</label>
+                  <textarea id="message" placeholder="Tell us what you need..."></textarea>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" data-key="formBtn1">Send to WhatsApp</button>
+                <a href="https://wa.me/27720760209" target="_blank" class="btn btn-outline" data-key="formBtn2">Open WhatsApp Directly</a>
+              </div>
+
+              <p class="mini-note" data-key="formNote">
+                When you click send, WhatsApp opens with a ready-made message to your number.
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-wrap">
+      <p data-key="footerText">© 2026 MoDigial. Built for strong digital presence and smart client conversion.</p>
+      <div class="footer-links">
+        <a href="#services" data-key="footerServices">Services</a>
+        <a href="#portfolio" data-key="footerPortfolio">Portfolio</a>
+        <a href="#reviews" data-key="footerReviews">Reviews</a>
+        <a href="#contact" data-key="footerContact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <a class="floating-top" id="scrollTopBtn" href="#home">↑</a>
+  <a class="floating-whatsapp" href="https://wa.me/27720760209" target="_blank">💬</a>
+
+  <script>
+    const header = document.getElementById("header");
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    const revealEls = document.querySelectorAll(".reveal");
+    const scrollTopBtn = document.getElementById("scrollTopBtn");
+    const contactForm = document.getElementById("contactForm");
+    const langToggle = document.getElementById("langToggle");
+
+    const translations = {
+      en: {
+        navHome: "Home",
+        navServices: "Services",
+        navWhy: "Why Us",
+        navPortfolio: "Portfolio",
+        navReviews: "Reviews",
+        navContact: "Contact",
+        navWhatsapp: "WhatsApp",
+        navStart: "Start Project",
+        heroBadge: "Professional Digital Services for Students, Companies & Businesses",
+        heroTitle: "Build a powerful presence for your study, career, and business",
+        heroDesc: "MoDigial offers professional company website design, strong CV design, and complete Office services like Word, Excel, PowerPoint, and assignments — all in a polished and premium style.",
+        heroBtn1: "Chat on WhatsApp",
+        heroBtn2: "Explore Services",
+        stat1: "Top Priority: Company Website Design first, because it shows your business strongly.",
+        stat2: "Fast communication through WhatsApp for quick client responses.",
+        stat3: "Modern design style with clean visuals, trust, motion, and strong branding.",
+        screenTitle: "AI-Level Design Experience",
+        screenDesc: "Modern websites, strong company image, academic support, CV branding, and premium digital presentation in one place.",
+        mini1Title: "🌐 Websites",
+        mini1Desc: "Corporate websites, landing pages, business identity, responsive layouts.",
+        mini2Title: "📄 CV Design",
+        mini2Desc: "Professional CV design that looks polished, smart, and ready to impress.",
+        mini3Title: "📊 Office Work",
+        mini3Desc: "Assignments, presentations, reports, formatting, sheets, and documents.",
+        mini4Title: "💬 Client Flow",
+        mini4Desc: "Instant WhatsApp contact so customers reach you directly with their request.",
+        chip1: "Responsive",
+        chip2: "Modern UI",
+        chip3: "Bilingual",
+        chip4: "Fast Contact",
+        servicesEyebrow: "Our Services",
+        servicesTitle: "Premium services that make your work look professional",
+        servicesDesc: "We arranged your services in a strong order, with company website design first because it is the most important for showing a business professionally.",
+        serviceBadge1: "Main Service",
+        service1Title: "Company Website Design",
+        service1Desc: "Professional websites for companies, businesses, and brands with modern layouts, trust-building sections, and a strong digital look.",
+        service1List1: "Corporate websites and business landing pages",
+        service1List2: "Strong layout, premium colors, and modern sections",
+        service1List3: "Mobile-friendly and clean client experience",
+        service1List4: "WhatsApp integration for fast leads",
+        serviceBadge2: "Career",
+        service2Title: "CV Design",
+        service2Desc: "Professional CV design with a clean and elegant structure that makes your experience and skills look stronger.",
+        service2List1: "Professional clean CV layout",
+        service2List2: "Attractive structure for employers",
+        service2List3: "Arabic and English support",
+        service2List4: "Modern professional formatting",
+        serviceBadge3: "Academic & Office",
+        service3Title: "Office Services",
+        service3Desc: "Everything for academic and office work: assignments, Word, Excel, PowerPoint, reports, formatting, and structured documents.",
+        service3List1: "Assignment formatting and academic presentation",
+        service3List2: "Word, Excel, and PowerPoint support",
+        service3List3: "Clean structured files for study or work",
+        service3List4: "Fast delivery-ready digital services",
+        whyEyebrow: "Why Choose MoDigial",
+        whyTitle: "Not just a service — a professional image",
+        whyDesc: "The idea is not only to design something. The idea is to make your work look impressive, organized, and professional.",
+        whyPanelTitle: "We design with confidence, clarity, and business impact.",
+        whyPanelDesc: "Whether you are a student, freelancer, project owner, or company, your presentation must be strong. That is why this website focuses on simplicity, luxury, trust, and easy communication.",
+        whyPoint1Title: "Premium first impression",
+        whyPoint1Desc: "A strong first look that gives a professional feeling from the first second.",
+        whyPoint2Title: "Fast client connection",
+        whyPoint2Desc: "Direct WhatsApp button and an easy form for instant requests.",
+        whyPoint3Title: "Bilingual style",
+        whyPoint3Desc: "The site works in Arabic and English for a wider audience.",
+        whyCard1Title: "Modern Brand Feel",
+        whyCard1Desc: "Colors, space, movement, and layout that make the website look powerful and not ordinary.",
+        whyCard2Title: "Clear Services",
+        whyCard2Desc: "Services are shown clearly so the client understands your work quickly.",
+        whyCard3Title: "Trust Sections",
+        whyCard3Desc: "Portfolio, reviews, and contact sections increase trust and professionalism.",
+        whyCard4Title: "Ready to Grow",
+        whyCard4Desc: "You can add more pages, more services, and more business details later.",
+        portfolioEyebrow: "Portfolio Preview",
+        portfolioTitle: "Show your work like a serious professional",
+        portfolioDesc: "This section gives the feeling that you have real work and experience. Later, you can replace this text with your real projects.",
+        portfolioTag1: "Corporate Website",
+        portfolio1Title: "Business Company Site",
+        portfolio1Desc: "A modern company website with service sections, strong calls to action, and direct communication with clients.",
+        portfolioTag2: "CV Branding",
+        portfolio2Title: "Executive CV Layout",
+        portfolio2Desc: "A polished CV design that highlights skills and experience in a more elegant and professional way.",
+        portfolioTag3: "Office Services",
+        portfolio3Title: "Academic Presentation Pack",
+        portfolio3Desc: "Assignments, presentations, Word and Excel work, and neat file organization for study or office needs.",
+        reviewsEyebrow: "Client Reviews",
+        reviewsTitle: "Trust-building reviews that make your brand feel real",
+        reviewsDesc: "These reviews are temporary sample content to make the website feel stronger and more trusted. Later, you can replace them with real client reviews.",
+        review1: "“Very clean work and fast response. The website looked professional and modern. Communication on WhatsApp was easy and smooth.”",
+        review2: "“My CV looked much better after redesign. The layout was elegant and clear, and it really felt more professional.”",
+        review3: "“PowerPoint and Word services were excellent. Everything was organized well, neat, and delivered in a polished way.”",
+        reviewRole1: "Business Client",
+        reviewRole2: "CV Design Client",
+        reviewRole3: "Academic Client",
+        contactEyebrow: "Contact Us",
+        contactTitle: "Send your request and reach MoDigial directly",
+        contactDesc: "When a client fills this form and clicks send, WhatsApp opens with a ready message that includes the name, phone, service, and project details.",
+        contactInfoTitle: "Let’s build something strong",
+        contactInfoDesc: "You can receive requests for company websites, CV design, or Office services easily. The client just fills the data and sends it directly to your WhatsApp.",
+        contactLabel1: "WhatsApp",
+        contactLabel2: "Brand",
+        contactLabel3: "Fast Response",
+        contactFastDesc: "Quick communication and easy project inquiry through one click.",
+        contactNote: "Tip: later, you can add a logo, real work images, email, Instagram, and even a real domain name for more trust.",
+        formTitle: "Start your project",
+        formNameLabel: "Your Name",
+        formPhoneLabel: "Your Phone",
+        formServiceLabel: "Choose Service",
+        formBudgetLabel: "Project Type",
+        formMessageLabel: "Project Details",
+        option0: "Select a service",
+        option1: "Company Website Design",
+        option2: "CV Design",
+        option3: "Office Services",
+        option4: "Business Website + Branding",
+        option5: "Other Request",
+        type0: "Select type",
+        type1: "Student Work",
+        type2: "Personal CV",
+        type3: "Business Website",
+        type4: "Custom Request",
+        formBtn1: "Send to WhatsApp",
+        formBtn2: "Open WhatsApp Directly",
+        formNote: "When you click send, WhatsApp opens with a ready-made message to your number.",
+        footerText: "© 2026 MoDigial. Built for strong digital presence and smart client conversion.",
+        footerServices: "Services",
+        footerPortfolio: "Portfolio",
+        footerReviews: "Reviews",
+        footerContact: "Contact"
+      },
+      ar: {
+        navHome: "الرئيسية",
+        navServices: "الخدمات",
+        navWhy: "ليش نحن",
+        navPortfolio: "أعمالنا",
+        navReviews: "الآراء",
+        navContact: "تواصل",
+        navWhatsapp: "واتساب",
+        navStart: "ابدأ مشروعك",
+        heroBadge: "خدمات رقمية احترافية للطلاب، الشركات، والأعمال",
+        heroTitle: "ابني حضور قوي لدراستك، شغلك، وبزنسك",
+        heroDesc: "MoDigial يقدم تصميم مواقع شركات احترافي، تصميم CV قوي، وخدمات Office كاملة مثل Word وExcel وPowerPoint والواجبات — بشكل أنيق وفخم.",
+        heroBtn1: "تواصل واتساب",
+        heroBtn2: "استكشف الخدمات",
+        stat1: "الأولوية الأولى: تصميم مواقع الشركات لأنه يظهر البزنس بشكل قوي.",
+        stat2: "تواصل سريع عبر واتساب للرد على العملاء بسرعة.",
+        stat3: "ستايل حديث مع نظافة، ثقة، حركة، وبراند قوي.",
+        screenTitle: "تجربة تصميم بمستوى AI",
+        screenDesc: "مواقع حديثة، صورة قوية للشركة، دعم أكاديمي، براندينغ CV، وعرض رقمي احترافي في مكان واحد.",
+        mini1Title: "🌐 المواقع",
+        mini1Desc: "مواقع شركات، صفحات هبوط، هوية أعمال، وتصميم متجاوب.",
+        mini2Title: "📄 تصميم CV",
+        mini2Desc: "تصميم CV احترافي ومرتب ويعطي انطباع قوي.",
+        mini3Title: "📊 شغل أوفيس",
+        mini3Desc: "واجبات، عروض تقديمية، تقارير، تنسيق، جداول، وملفات.",
+        mini4Title: "💬 تواصل العملاء",
+        mini4Desc: "وصول مباشر وسريع عبر واتساب لأي طلب.",
+        chip1: "متجاوب",
+        chip2: "واجهة حديثة",
+        chip3: "عربي / English",
+        chip4: "تواصل سريع",
+        servicesEyebrow: "خدماتنا",
+        servicesTitle: "خدمات احترافية تخلي شغلك يطلع بشكل قوي",
+        servicesDesc: "رتبنا الخدمات بشكل احترافي وخليّنا تصميم مواقع الشركات أولًا لأنه أهم شيء لإظهار البزنس باحتراف.",
+        serviceBadge1: "الخدمة الأساسية",
+        service1Title: "تصميم مواقع الشركات",
+        service1Desc: "تصميم مواقع احترافية للشركات والبزنس والبراندات، مع أقسام قوية وشكل حديث يبني الثقة.",
+        service1List1: "مواقع شركات وصفحات هبوط للأعمال",
+        service1List2: "تنسيق قوي وألوان فخمة وأقسام حديثة",
+        service1List3: "متوافق مع الموبايل وتجربة نظيفة للعميل",
+        service1List4: "ربط واتساب لاستقبال العملاء بسرعة",
+        serviceBadge2: "وظائف",
+        service2Title: "تصميم CV",
+        service2Desc: "تصميم سيرة ذاتية بشكل أنيق ومرتب يخلي خبرتك ومهاراتك يطلعوا بصورة أقوى.",
+        service2List1: "تنسيق CV احترافي ونظيف",
+        service2List2: "شكل جذاب لأصحاب العمل",
+        service2List3: "دعم عربي وإنجليزي",
+        service2List4: "تنسيق حديث واحترافي",
+        serviceBadge3: "أكاديمي وأوفيس",
+        service3Title: "خدمات Office",
+        service3Desc: "كل ما تحتاجه للأعمال الأكاديمية والمكتبية: واجبات، Word، Excel، PowerPoint، تقارير، وتنسيق ملفات.",
+        service3List1: "تنسيق الواجبات والعروض الأكاديمية",
+        service3List2: "دعم Word وExcel وPowerPoint",
+        service3List3: "ملفات مرتبة للدراسة أو العمل",
+        service3List4: "خدمات جاهزة للتسليم بسرعة",
+        whyEyebrow: "ليش تختار MoDigial",
+        whyTitle: "مش مجرد خدمة — صورة احترافية كاملة",
+        whyDesc: "الفكرة مش مجرد تصميم. الفكرة إن شغلك يطلع ملفت ومرتب واحترافي.",
+        whyPanelTitle: "نصمم بثقة، وضوح، وتأثير حقيقي على البزنس.",
+        whyPanelDesc: "سواء كنت طالب أو فريلانسر أو صاحب مشروع أو شركة، لازم الواجهة متاعك تطلع قوية. لهذا ركزنا على البساطة والفخامة والثقة وسهولة التواصل.",
+        whyPoint1Title: "انطباع أول قوي",
+        whyPoint1Desc: "واجهة أولى تعطي إحساس احترافي من أول ثانية.",
+        whyPoint2Title: "تواصل سريع مع العميل",
+        whyPoint2Desc: "زر واتساب مباشر وفورم سهل للطلبات السريعة.",
+        whyPoint3Title: "ستايل بلغتين",
+        whyPoint3Desc: "الموقع يخدم بالعربي والإنجليزي لجمهور أوسع.",
+        whyCard1Title: "إحساس براند حديث",
+        whyCard1Desc: "ألوان ومساحات وحركة وترتيب يخلوا الموقع قوي ومميز.",
+        whyCard2Title: "خدمات واضحة",
+        whyCard2Desc: "الخدمات معروضة بشكل واضح باش العميل يفهمك بسرعة.",
+        whyCard3Title: "أقسام تبني الثقة",
+        whyCard3Desc: "أعمال وآراء وتواصل يزيدوا الاحترافية والمصداقية.",
+        whyCard4Title: "جاهز للتطوير",
+        whyCard4Desc: "تقدر تزيد صفحات وخدمات وتفاصيل أكثر بعدين.",
+        portfolioEyebrow: "معاينة أعمال",
+        portfolioTitle: "اعرض شغلك بشكل محترف وقوي",
+        portfolioDesc: "هذا القسم يعطي إحساس إن عندك أعمال وخبرة. بعدين تقدر تبدله بمشاريعك الحقيقية.",
+        portfolioTag1: "موقع شركة",
+        portfolio1Title: "موقع شركة أعمال",
+        portfolio1Desc: "موقع شركة حديث فيه أقسام خدمات قوية وأزرار واضحة وتواصل مباشر مع العملاء.",
+        portfolioTag2: "براندينغ CV",
+        portfolio2Title: "تصميم CV تنفيذي",
+        portfolio2Desc: "تصميم سيرة ذاتية أنيق يبرز المهارات والخبرة بشكل أقوى وأكثر احترافية.",
+        portfolioTag3: "خدمات أوفيس",
+        portfolio3Title: "باك عروض أكاديمية",
+        portfolio3Desc: "واجبات وعروض وWord وExcel وترتيب ملفات بشكل مرتب للدراسة أو العمل.",
+        reviewsEyebrow: "آراء العملاء",
+        reviewsTitle: "آراء تبني الثقة وتخلي البراند يبان حقيقي",
+        reviewsDesc: "هذه آراء شكلية مؤقتًا لزيادة قوة الموقع. بعدين تقدر تبدلها بآراء زبائنك الحقيقيين.",
+        review1: "“شغل نظيف جدًا ورد سريع. الموقع طلع احترافي وحديث والتواصل على واتساب كان سهل جدًا.”",
+        review2: "“الـ CV بعد إعادة التصميم صار أفضل بكثير. الترتيب كان أنيق وواضح وحسّيته احترافي.”",
+        review3: "“خدمات PowerPoint وWord كانت ممتازة. كل شيء كان مرتب ونظيف وجاهز بشكل جميل.”",
+        reviewRole1: "عميل بزنس",
+        reviewRole2: "عميلة CV",
+        reviewRole3: "عميل أكاديمي",
+        contactEyebrow: "تواصل معنا",
+        contactTitle: "ابعت طلبك ووصل لـ MoDigial مباشرة",
+        contactInfoTitle: "خلينا نبنوا شيء قوي",
+        contactInfoDesc: "تقدر تستقبل طلبات مواقع الشركات، تصميم CV، أو خدمات Office بسهولة. العميل فقط يعبي البيانات ويرسلها مباشرة على واتساب.",
+        contactLabel1: "واتساب",
+        contactLabel2: "الهوية",
+        contactLabel3: "رد سريع",
+        contactFastDesc: "تواصل سريع وسهل لطلبات المشاريع بضغطة واحدة.",
+        formTitle: "ابدأ مشروعك",
+        formNameLabel: "الاسم",
+        formPhoneLabel: "رقم الهاتف",
+        formServiceLabel: "اختر الخدمة",
+        formBudgetLabel: "نوع الطلب",
+        formMessageLabel: "تفاصيل المشروع",
+        option0: "اختر خدمة",
+        option1: "تصميم موقع شركة",
+        option2: "تصميم CV",
+        option3: "خدمات Office",
+        option4: "موقع بزنس + براندينغ",
+        option5: "طلب آخر",
+        type0: "اختر النوع",
+        type1: "شغل طلابي",
+        type2: "CV شخصي",
+        type3: "موقع بزنس",
+        type4: "طلب مخصص",
+        formBtn1: "إرسال إلى واتساب",
+        formBtn2: "فتح واتساب مباشرة",
+        formNote: "عند الضغط على الإرسال يفتح واتساب برسالة جاهزة على رقمك.",
+        footerText: "© 2026 MoDigial. مبني لحضور رقمي قوي وتحويل العملاء بشكل ذكي.",
+        footerServices: "الخدمات",
+        footerPortfolio: "أعمالنا",
+        footerReviews: "الآراء",
+        footerContact: "تواصل"
+      }
+    };
+
+    let currentLang = "en";
+
+    function applyLanguage(lang) {
+      document.documentElement.lang = lang;
+      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+      document.body.style.fontFamily = lang === "ar" ? "'Cairo','Poppins',sans-serif" : "'Poppins','Cairo',sans-serif";
+
+      document.querySelectorAll("[data-key]").forEach(el => {
+        const key = el.getAttribute("data-key");
+        if (translations[lang][key]) {
+          if (el.tagName === "INPUT" || el.tagName === "TEXTAREA") {
+            el.placeholder = translations[lang][key];
+          } else if (el.tagName === "OPTION") {
+            el.textContent = translations[lang][key];
+          } else {
+            el.textContent = translations[lang][key];
+          }
+        }
+      });
+
+      document.getElementById("name").placeholder = lang === "ar" ? "اكتب اسمك الكامل" : "Enter your full name";
+      document.getElementById("phone").placeholder = lang === "ar" ? "اكتب رقم هاتفك" : "Enter your phone number";
+      document.getElementById("message").placeholder = lang === "ar" ? "اكتب تفاصيل طلبك..." : "Tell us what you need...";
+
+      langToggle.textContent = lang === "ar" ? "🌐 English" : "🌐 العربية";
+    }
+
+    langToggle.addEventListener("click", () => {
+      currentLang = currentLang === "en" ? "ar" : "en";
+      applyLanguage(currentLang);
+    });
+
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 20) {
+        header.classList.add("scrolled");
+      } else {
+        header.classList.remove("scrolled");
+      }
+
+      if (window.scrollY > 450) {
+        scrollTopBtn.classList.add("show");
+      } else {
+        scrollTopBtn.classList.remove("show");
+      }
+
+      revealEls.forEach(el => {
+        const rect = el.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 80) {
+          el.classList.add("active");
+        }
+      });
+    });
+
+    menuBtn.addEventListener("click", () => {
+      navLinks.classList.toggle("mobile-open");
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("mobile-open");
+      });
+    });
+
+    contactForm.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      const service = document.getElementById("service").value.trim();
+      const projectType = document.getElementById("budget").value.trim();
+      const message = document.getElementById("message").value.trim();
+
+      let text = "";
+
+      if (currentLang === "ar") {
+        text =
+          "السلام عليكم MoDigial,%0A%0A" +
+          "طلب عميل جديد:%0A" +
+          "الاسم: " + name + "%0A" +
+          "رقم الهاتف: " + phone + "%0A" +
+          "الخدمة: " + service + "%0A" +
+          "نوع الطلب: " + (projectType || "غير محدد") + "%0A" +
+          "تفاصيل المشروع: " + (message || "لا توجد تفاصيل إضافية") + "%0A%0A" +
+          "الرجاء التواصل معي.";
+      } else {
+        text =
+          "Hello MoDigial,%0A%0A" +
+          "New Client Request:%0A" +
+          "Name: " + name + "%0A" +
+          "Phone: " + phone + "%0A" +
+          "Service: " + service + "%0A" +
+          "Project Type: " + (projectType || "Not specified") + "%0A" +
+          "Project Details: " + (message || "No extra details") + "%0A%0A" +
+          "Please contact me.";
+      }
+
+      const whatsappURL = "https://wa.me/27720760209?text=" + text;
+      window.open(whatsappURL, "_blank");
+    });
+
+    revealEls.forEach((el, index) => {
+      setTimeout(() => el.classList.add("active"), 120 + index * 80);
+    });
+
+    applyLanguage("en");
+  </script>
+</body>
+</html>
